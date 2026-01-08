@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preference Center</title>
+  <meta name="referrer" content="never">
+  <meta type="xrm/designer/setting" name="type" value="marketing-designer-content-editor-document">
+  <meta type="xrm/designer/setting" name="layout-editable" value="marketing-designer-layout-editable">
+
+  <style>
+    @font-face {
+      font-family: 'afacad';
+      src: url('https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/fonts/263560d8-9f35-f011-8c4d-7c1e527ddaa2?ts=638833589150000000') format('truetype');
+    }
+
+    :root {
+      --primary-color: #FF5000;
+      --secondary-color: #FFFAE6;
+      --text-color: rgb(0, 0, 0);
+      --unhover-color: #FF8733;
+      --three-color: #FF6900;
+      --btn-color: #FFAA8F;
+      --border-input-focus: #212121;
+      --white-color: #FFFFFF;
+      --font-family: afacad, Arial, Verdana, sans-serif;
+    }
+
+    /* ============ BASE STYLES ============ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-family);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--text-color);
+      line-height: 1.5;
+    }
+
+    main {
+      width: 100%;
+    }
+
+    .preferer_center {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ============ FORM ELEMENTS SECTION 1 ============ */
+
+    .columnContainer {
+      padding-bottom: 8px;
+      width: 100% !important;
+    }
+
+    .form_content {
+      background: url(https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/28d804ce-0a5c-f011-bec1-7c1e5267767c?ts=638875830034078573);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      width: 100%;
+      padding: 48px 0;
+    }
+
+    .content_inputs {
+      background: var(--primary-color);
+      max-width: 706px;
+      margin: 0 auto;
+      padding: 0 48px 40px;
+    }
+
+    .introduction {
+      color: var(--secondary-color);
+      width: 100%;
+      padding: 40px 0 24px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-transform: uppercase;
+      font-size: 25px;
+    }
+
+    .linear {
+      font-size: 16px;
+    }
+
+    .textFormFieldBlock,
+    .dateTimeFormFieldBlock {
+      padding: 0 0 24px;
+      position: relative;
+    }
+
+    .optionSetFormFieldBlock select,
+    .textFormFieldBlock input,
+    .dateTimeFormFieldBlock input,
+    .lookupFormFieldBlock input,
+    .marketingForm textarea,
+    div[data-editorblocktype="Captcha"] input {
+      padding: 10px 24px;
+      background-color: var(--secondary-color);
+      border: 2px solid transparent;
+      font-family: var(--font-family);
+      border-radius: 40px;
+      display: block;
+      width: 293px;
+      /* height: 100%; */
+      font-size: 16px;
+      flex: 2 1 20%;
+    }
+
+    /* Estilo para cuando el input está enfocado */
+    .optionSetFormFieldBlock select:focus,
+    .textFormFieldBlock input:focus,
+    .dateTimeFormFieldBlock input:focus,
+    .lookupFormFieldBlock input:focus,
+    .marketingForm textarea:focus,
+    div[data-editorblocktype="Captcha"] input:focus {
+      outline: none;
+      border: 2px solid var(--border-input-focus);
+      color: var(--text-color);
+    }
+
+    /* Estilo para campos con error */
+    .textFormFieldBlock.error input,
+    .dateTimeFormFieldBlock.error input {
+      background-color: var(--three-color);
+      border: 2px solid var(--border-input-focus);
+      padding-right: 40px;
+      background-image: url('https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/af20f768-305c-f011-bec1-7c1e525a3478?ts=638875991498949094');
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 20px;
+    }
+
+    .textFormFieldBlock.error input::placeholder,
+    .dateTimeFormFieldBlock.error input::placeholder {
+      color: var(--border-input-focus) !important;
+      opacity: 1;
+    }
+
+    .error-message {
+      color: var(--border-input-focus);
+      font-size: 14px;
+      display: none;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      padding: 2px 8px 2px 24px;
+      border-radius: 0 0 20px 20px;
+      /* width: calc(100% - 48px); */
+      box-sizing: border-box;
+      z-index: 1;
+    }
+
+    .textFormFieldBlock.error .error-message,
+    .dateTimeFormFieldBlock.error .error-message {
+      display: block;
+    }
+
+    .textFormFieldBlock label,
+    .dateTimeFormFieldBlock label {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* ============ LAYOUT COMPONENTS ============ */
+    .labelSection {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .content-area {
+      padding: 2vw 2vw;
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .content_flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      padding: 0 0 40px;
+    }
+
+    /* ============ HEADER & HERO ============ */
+    .content_title {
+      background: var(--secondary-color);
+    }
+
+    .aperolImage {
+      width: 128px;
+      padding: 35px 0;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .section_title {
+      background-image: url(https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/29d804ce-0a5c-f011-bec1-7c1e5267767c?ts=638875830045953986);
+      background-position: center;
+      padding: 30px 0;
+      width: 100%;
+      background-size: contain;
+    }
+
+    .section_title p {
+      color: var(--white-color);
+      font-size: 16px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .section_title h2 {
+      color: var(--white-color);
+      font-size: 30px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* ============ TITLES SUBTITLES ============ */
+
+    .title1,
+    .title2 {
+      text-align: center;
+      font-family: var(--font-family);
+      font-size: 25px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .title1 {
+      color: var(--primary-color);
+    }
+
+    .title2 {
+      color: var(--white-color);
+      /* margin-bottom: 32px; */
+    }
+
+    .subtitle1,
+    .subtitle2 {
+      text-align: center;
+      font-family: var(--font-family);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+    }
+
+
+    .subtitle1 {
+      color: var(--primary-color);
+    }
+
+    .subtitle2 {
+      color: var(--white-color);
+    }
+
+    /* ============ SECTION 2 & 5 ============ */
+    .section2,
+    .section5 {
+      background-color: var(--secondary-color);
+      padding-bottom: 40px;
+    }
+
+    /* ============ SECTION 3 ============ */
+    .section3 {
+      background-color: var(--primary-color);
+      padding: 40px 24px;
+    }
+
+
+    /* ============ SECTION 4 & 6 ============ */
+    .section4,
+    .section6 {
+      background-image: url(https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/29d804ce-0a5c-f011-bec1-7c1e5267767c?ts=638875830045953986);
+      padding: 0 0 40px;
+    }
+
+    /* ============ CHECKBOX ============ */
+    .block-label {
+      display: block;
+      padding: 40px 24px 24px;
+    }
+
+    .container_checkbox1 fieldset {
+      border: 0;
+    }
+
+    .checkbox-container {
+      position: relative;
+      /* margin-bottom: 8px; */
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checkbox-checked-icon {
+      position: absolute;
+      right: 1px;
+      /* top: 129px; */
+      width: 32px;
+      height: 32px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background-image: url(https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/59cc5d69-b55d-f011-bec1-7c1e52161bd0?ts=638877662223893746);
+      background-size: contain;
+    }
+
+    .checkbox-checked-icon-a,
+    .checkbox-checked-icon-b,
+    .checkbox-checked-icon-c {
+      top: 130px;
+    }
+
+    .checkbox-checked-icon2 {
+      position: absolute;
+      right: 1px;
+      top: 130px;
+      width: 32px;
+      height: 32px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background-image: url(https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/1fdeb481-b55d-f011-bec1-7c1e52161bd0?ts=638877662685699646);
+      background-size: contain;
+    }
+
+    .checkbox-checked-icon2.display-none {
+      display: none;
+    }
+
+    .checkbox-container input[type="checkbox"]:checked~.checkbox-checked-icon,
+    .checkbox-container input[type="checkbox"]:checked~.checkbox-checked-icon2 {
+      opacity: 1;
+    }
+
+    .checkbox-container input[type="checkbox"] {
+      opacity: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      z-index: 2;
+      margin: 0;
+    }
+
+    .checkbox-label {
+      cursor: pointer;
+      /* width: 149px; */
+      text-transform: uppercase;
+      font-family: var(--font-family);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+
+    }
+
+    .checkbox-label-color1 {
+      color: var(--primary-color);
+    }
+
+    .checkbox-label-color2 {
+      color: var(--secondary-color);
+    }
+
+    .checkbox-image {
+      width: 146px;
+      object-fit: contain;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .checkbox-image-3a {
+      width: 204px;
+    }
+
+    .checkbox-image-2 {
+      width: 232px;
+      object-fit: contain;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .checkbox-image-3 {
+      width: 181px;
+      object-fit: contain;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .checkbox-text {
+      font-size: 16px;
+      color: #333;
+      flex-grow: 1;
+    }
+
+    input[type="checkbox"]:checked+.checkbox-label .checkbox-image,
+    input[type="checkbox"]:checked+.checkbox-label .checkbox-image-2 {
+      filter: brightness(0.8) saturate(1.5);
+      transform: scale(1.05);
+    }
+
+    input[type="checkbox"]:checked+.checkbox-image,
+    input[type="checkbox"]:checked+picture .checkbox-image-3 {
+      border: 2px solid var(--primary-color);
+    }
+
+    input[type="checkbox"]:checked+picture .checkbox-image-2 {
+      border: 2px solid var(--secondary-color);
+    }
+
+    /* ============ SLIDER RANGE ============ */
+
+
+    .slider-container {
+      width: 100%;
+      max-width: 272px;
+      margin: 35px auto 40px;
+      text-align: center;
+    }
+
+    .slider-container input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 40px;
+      background: var(--three-color);
+      outline: none;
+      margin-bottom: 35px;
+      border: 1px solid var(--secondary-color);
+      transition: all 0.3s ease;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 40px;
+      height: 40px;
+      background: url('https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/93b102d4-0a5c-f011-bec1-7c1e5267767c?ts=638875830087830209') no-repeat center;
+      background-size: contain;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb:hover,
+    .slider-container input[type="range"]::-moz-range-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    .slider-container input[type="range"]::-moz-range-thumb {
+      width: 40px;
+      height: 40px;
+      background: url('https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/93b102d4-0a5c-f011-bec1-7c1e5267767c?ts=638875830087830209') no-repeat center;
+      background-size: contain;
+      cursor: pointer;
+      border: none;
+    }
+
+    .slider-container .options {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    .slider-container .option {
+      color: var(--secondary-color);
+      font-family: var(--font-family);
+      font-size: 16px;
+      flex: 1;
+      font-weight: 700;
+      transition: color 0.2s;
+      text-transform: uppercase;
+    }
+
+    .slider-container .option.active {
+      color: var(--white-color);
+      font-weight: 700;
+      transform: scale(1.1);
+    }
+
+    .slider-container .output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+
+    /* ============ FOOTER ============ */
+    .aperol_footer {
+      background-color: var(--secondary-color);
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 1px solid var(--primary-color);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'afacad', Gadget, sans-serif;
+      font-weight: 900;
+      color: var(--primary-color);
+      padding: 0 0 30px 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .social-icons {
+      padding: 32px 0;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: var(--white-color);
+      text-decoration: none;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon img {
+      width: 24px;
+    }
+
+    .social-icon:hover {
+      background-color: #E04F00;
+      transform: scale(1.1);
+    }
+
+    .unsubscribe-link {
+      display: block;
+      margin: 0 auto 30px auto;
+      color: var(--primary-color);
+      text-decoration: underline;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .unsubscribe-link:hover {
+      text-decoration: none;
+    }
+
+    .footer-legal {
+      font-size: 16px;
+      color: #D9531E;
+      font-weight: 400;
+    }
+
+    /* ============ WIZARD ============ */
+    .wizard-container {
+      display: flex;
+      height: 16px;
+    }
+
+    .wizard-step {
+      flex: 1;
+      border: 1px solid #FFFAE6;
+      background-color: #FFAA8F;
+      transition: background-color 0.3s;
+    }
+
+    .wizard-step.active {
+      background-color: var(--primary-color);
+    }
+
+    .wizard-step.completed {
+      background-color: var(--primary-color);
+    }
+
+    .wizard-controls {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 0 0 0;
+    }
+
+    /* ============ BUTTONS ============ */
+    .buttons_right .wizard-controls {
+      justify-content: flex-end;
+    }
+
+    .buttons_custom1 .btn_back {
+      color: var(--white-color);
+      font-size: 16px;
+      font-family: var(--font-family);
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+
+    .buttons_custom2 .btn_back {
+      color: var(--primary-color);
+      font-size: 16px;
+      font-family: var(--font-family);
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .btn_next {
+      position: relative;
+      font-size: 16px;
+      font-family: var(--font-family);
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .buttons_custom1 .btn_next {
+      color: var(--primary-color);
+      background: var(--secondary-color);
+    }
+
+    .buttons_custom2 .btn_next {
+      color: var(--secondary-color);
+      background: var(--primary-color);
+    }
+
+    .btn_next .btn-text {
+      display: inline-block;
+      transition: transform 0.35s ease;
+    }
+
+    .btn_next .icon-arrow {
+      position: absolute;
+      right: 14px;
+      opacity: 0;
+      top: 17px;
+      transition: all 0.35s ease;
+      width: 16px;
+    }
+
+    .buttons_custom1 .btn_next:hover {
+      color: var(--primary-color);
+      background: var(--secondary-color);
+    }
+
+    .buttons_custom2 .btn_next:hover {
+      color: var(--secondary-color);
+      background-color: #e64800;
+    }
+
+    /* Efecto hover: muestra icono y mueve texto */
+    .btn_next:hover .btn-text {
+      transform: translateX(-12px);
+    }
+
+    .btn_next:disabled .btn-text {
+      transform: translateX(0);
+    }
+
+    .btn_next:hover .icon-arrow {
+      opacity: 1;
+      width: 16px;
+    }
+
+    .buttons_custom1 .btn_next:disabled {
+      cursor: not-allowed;
+      background-color: #FFAA8F;
+      color: var(--primary-color);
+    }
+
+    .buttons_custom2 .btn_next:disabled {
+      cursor: not-allowed;
+      background-color: #FFAA8F;
+      color: var(--primary-color);
+    }
+
+    .buttons_custom2 .btn_next:disabled .icon-arrow,
+    .buttons_custom1 .btn_next:disabled .icon-arrow {
+      display: none;
+    }
+
+    .wizard-section {
+      display: none;
+    }
+
+    .wizard-section.active {
+      display: block;
+    }
+
+    /* ============ ============ ============ MOBILE STYLES ============ ============ ============ */
+    @media only screen and (max-width: 768px) {
+
+      /* ============ SECTION 1 ============ */
+
+      .columnContainer {
+        padding-bottom: 12px;
+      }
+
+      .content_inputs {
+        padding: 0 24px;
+      }
+
+      /* ============ WIZARD  ============ */
+
+      .wizard-controls {
+        padding-bottom: 0;
+      }
+
+      .section_title {
+        background-image: url(https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/3ed804ce-0a5c-f011-bec1-7c1e5267767c?ts=638875830041110018);
+        width: 100%;
+      }
+
+      .section_title p {
+        font-size: 1rem;
+      }
+
+      .section_title h2 {
+        font-size: 30px;
+        margin-top: 0.2rem;
+      }
+
+      .inputLine {
+        width: 46vw;
+      }
+
+      /* ============ CHECKBOX  ============ */
+
+      .checkbox-image {
+        width: 128px;
+      }
+
+      .checkbox-image-2 {
+        width: 127px;
+      }
+
+      .checkbox-label {
+        /* width: 128px; */
+      }
+
+
+      .checkbox-checked-icon-b {
+        top: 129px;
+      }
+
+      .checkbox-checked-icon-c {
+        top: 139px;
+      }
+
+      .checkbox-checked-icon-a {
+        top: 109px;
+      }
+
+      .checkbox-image-3 {
+        width: 128px;
+      }
+
+      .checkbox-image-3a {
+        width: 284px;
+      }
+
+      .introduction {
+        padding: 40px 16px 24px;
+      }
+
+      .introductionEnjoy {
+        padding: 8vw 0vw;
+      }
+
+      .form_content {
+        width: 100%;
+        padding-top: 0;
+        background-image: none;
+        background-color: var(--primary-color);
+      }
+
+      .labelSection {
+        display: grid;
+        gap: 0;
+      }
+
+      .optionSetFormFieldBlock select,
+      .textFormFieldBlock input,
+      .dateTimeFormFieldBlock input,
+      .lookupFormFieldBlock input,
+      .marketingForm textarea,
+      div[data-editorblocktype="Captcha"] input {
+        width: 86vw;
+        height: 45px;
+      }
+
+      .aperol_footer {
+        padding: 35px 15px;
+      }
+
+      .footer-logo {
+        font-size: 32px;
+        margin-bottom: 25px;
+        letter-spacing: 1.5px;
+      }
+
+      .social-icons a {
+        width: 48px;
+        height: 48px;
+      }
+
+      .social-icon {
+        width: 18px;
+        height: 18px;
+        margin: 0 6px;
+      }
+
+      /* ============ SLIDER RANGE  ============ */
+      .slider-container {
+        margin-bottom: 24px;
+      }
+
+      .mb1 {
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="preferer_center">
+      <section class="content_title">
+        <div style="height: auto; display: flex; justify-content: center; align-self: center;">
+          <img class="aperolImage"
+            src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/4ceea621-355c-f011-bec1-7c1e525a3478?ts=638876011812672652"
+            alt="" align="center" width="128">
+        </div>
+      </section>
+      <section>
+        <div class="section_title">
+          <div>
+            <p>Welcome to your</p>
+            <h2>Preference Center</h2>
+          </div>
+        </div>
+      </section>
+
+      <form aria-label="Marketing Form" class="marketingForm">
+        <div data-layout="true" data-layout-version="v2">
+
+          <div class="notification-container" style="display:none;">
+            <div class="notification-message notification-message-hide" data-notification-name="eventNotStarted">
+              <div>This event has not started.</div>
+            </div>
+            <div class="notification-message notification-message-hide" data-notification-name="eventAtCapacity">
+              <div>This event is fully booked</div>
+            </div>
+            <div class="notification-message notification-message-hide" data-notification-name="eventEnded">
+              <div>This event has ended.</div>
+            </div>
+            <div class="notification-message notification-message-hide"
+              data-notification-name="sessionsFullyBookedEventHasCapacity">
+              <div>All sessions are fully booked but you can still register for the event.</div>
+            </div>
+            <div class="notification-message notification-message-hide" data-notification-name="eventWaitlisted">
+              <div>This event is full, but you can still sign up for the waitlist.</div>
+            </div>
+          </div>
+
+          <div class="wizard-container" id="wizard">
+          </div>
+          <div data-section="true" class=" columns-equal-class wrap-section">
+
+            <section class="wizard-section active" id="section1">
+              <div class="form_content">
+                <div class="content_inputs">
+                  <div class="introduction">
+                    <h2 class="subtitle">please help us keep your information up to date</h2>
+                    <p class="linear">All questions are required</p>
+                  </div>
+
+                  <div class="columnContainer" data-container="true" data-container-width="100"
+                    id="container2e83d73633c3f1756248598232"
+                    style="min-width: 5px; vertical-align: top; word-wrap: break-word; word-break: break-word; font-weight: normal;">
+
+                    <div class="labelSection">
+                      <div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetaudience="contact"
+                        data-targetproperty="firstname" data-prefill="prefill" data-required="required">
+                        <label style="color: var(--secondary-color);" title="First Name"
+                          for="firstname-1761678676214">First Name</label>
+                        <div>
+                          <input id="firstname-1761678676214" type="text" name="firstname" placeholder="First Name"
+                            title="First Name" maxlength="59" required="required">
+                          <span class="error-message">This field is required</span>
+                        </div>
+                      </div>
+
+
+                      <div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetaudience="contact"
+                        data-targetproperty="lastname" data-required="required" data-prefill="prefill">
+                        <label title="Last Name" style="color: var(--secondary-color);"
+                          for="lastname-1761678851626">Last Name</label>
+                        <div>
+                          <input
+                            id="lastname-1761678851626"
+                            type="text"
+                            name="lastname"
+                            placeholder="Last Name"
+                            title="Last Name" maxlength="64" required="required">
+                          <span class="error-message">This field is required</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="labelSection">
+
+                      <div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetaudience="contact"
+                        data-targetproperty="emailaddress1" data-prefill="prefill" data-required="required">
+                        <label style="color: var(--secondary-color);" title="Email"
+                          for="emailaddress1-1761678872138">Email Address</label>
+                        <div>
+                          <input
+                            id="emailaddress1-1761678872138"
+                            type="email"
+                            name="emailaddress1"
+                            placeholder="E.g.: user@domain.com" title="Email"
+                            pattern="[^@\s\\&quot;&lt;&gt;\)\(\[\]:;,.]+(([.]{1}[^@\s\\&quot;&lt;&gt;\)\(\[\]:;,.]+)+?|)@([^@\s\\&quot;&lt;&gt;\)\(\[\]\+:;,\.\-]+(((\.|\+|-|--)[^@\s\\&quot;&lt;&gt;\)\(\[\]+:;,.\-]+)+?|)([.][^0-9@\s\\&quot;&lt;&gt;\)\(\[\]+:;,.\-]+)+?)"
+                            required="required">
+                          <span class="error-message">This field is required</span>
+                        </div>
+                      </div>
+
+
+                      <div
+                        class="textFormFieldBlock"
+                        data-editorblocktype="PhoneFormField"
+                        data-targetaudience="contact"
+                        data-targetproperty="mobilephone"
+                        data-countrycode="+"
+                        data-prefill="prefill"
+                        data-required="required">
+                        <label style="color: var(--secondary-color);" for="mobilephone-1761678862554"
+                          title="Mobile Phone">Phone Number</label>
+                        <span class="phoneCountryCodeLabel" hidden="">+</span>
+                        <div>
+                          <input
+                            id="mobilephone-1761678862554"
+                            type="tel"
+                            name="mobilephone"
+                            placeholder="E.g: +1 646 555 1212"
+                            title="Mobile Phone"
+                            pattern="(\+[\(]?[0-9]{1,4}|[\(]?00[0-9]{0,2}|[\(]?011[0-9]?|[\(]?010[0-9]?)[\)]?([ \-\(\)]*[0-9][ \-\(\)]*){3,16}"
+                            required="required">
+                          <span class="error-message">This field is required</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="labelSection">
+
+                      <div class="dateTimeFormFieldBlock"
+                        data-editorblocktype="DateTimeFormField"
+                        data-targetaudience="contact"
+                        data-targetproperty="birthdate"
+                        data-prefill="prefill"
+                        data-required="required">
+                        <label title="Birthday" style="color: var(--secondary-color);"
+                          for="birthdate-1761678879022">Birthday</label>
+                        <div class="inputAdjust">
+                          <input
+                            id="birthdate-1761678879022"
+                            type="date"
+                            name="birthdate"
+                            placeholder="Birthday"
+                            title="Birthday"
+                            required="required">
+                          <span class="error-message">This field is required</span>
+                        </div>
+                      </div>
+
+                      <div class="textFormFieldBlock" data-editorblocktype="TextFormField" data-targetaudience="contact"
+                        data-targetproperty="address1_postalcode" data-prefill="prefill" data-required="required">
+                        <label
+                            title="Address 1: ZIP/Postal Code" style="color: var(--secondary-color);"
+                            for="address1_postalcode-1761678887826">ZIP Code</label>
+                        <input
+                            id="address1_postalcode-1761678887826"
+                            type="text"
+                            name="address1_postalcode"
+                            placeholder="Address 1: ZIP/Postal Code" title="Address 1: ZIP/Postal Code" maxlength="20"
+                          required="required">
+                        <span class="error-message">This field is required</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="buttons_custom1 buttons_right">
+                    <div class="wizard-controls">
+                      <button class="btn_next" onclick="nextStep(event)">
+                        <span class="btn-text">Save and Continue</span>
+                        <img class="icon-arrow"
+                          src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/f9e5aded-b25d-f011-bec1-7c1e52161bd0?ts=638877651564614976"
+                          alt="Icon">
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-section section2" id="section2">
+
+              <div class="multiOptionSetFormFieldBlock container_checkbox1"
+                data-editorblocktype="MultiOptionSetFormField" data-targetaudience="contact"
+                data-targetproperty="cam_interestedaboutthebrand" data-prefill="prefill">
+
+                <label title="When do you prefer to enjoy Aperol:" class="block-label"
+                  for="cam_interestedaboutthebrand-1761678912716">
+
+                  <p class="title1">What are you interested in hearing about?</p>
+                  <p class="subtitle1">Select all that apply</p>
+                </label>
+
+                <fieldset class="content_flex" id="cam_interestedaboutthebrand-1761678912716"
+                  name="cam_interestedaboutthebrand" title="When do you prefer to enjoy Aperol:">
+                  <div class="checkbox-container">
+                    <input id="cam_interestedaboutthebrand-1761678912716-100000000" name="cam_interestedaboutthebrand"
+                      title="Offers" type="checkbox" value="100000000">
+                    <img class="checkbox-image"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/b3d0bd4d-fc5c-f011-bec1-7c1e520c3bf5?ts=638876867241949174"
+                      alt="Special Offers icon">
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_interestedaboutthebrand-1761678912716-100000000" title="Special Offers">Special
+                      Offers</label>
+                    <span class="checkbox-checked-icon checkbox-checked-icon-a"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_interestedaboutthebrand-1761678912716-100000001" name="cam_interestedaboutthebrand"
+                      title="Merchandise" type="checkbox" value="100000001">
+                    <img class="checkbox-image"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/37d0bd4d-fc5c-f011-bec1-7c1e520c3bf5?ts=638876867213041395"
+                      alt="Merch icon">
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_interestedaboutthebrand-1761678912716-100000001" title="Merchandise">Merch</label>
+                    <span class="checkbox-checked-icon checkbox-checked-icon-a"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_interestedaboutthebrand-1761678912716-100000002" name="cam_interestedaboutthebrand"
+                      title="Events &amp; Experiences" type="checkbox" value="100000002">
+                    <img class="checkbox-image"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/39d0bd4d-fc5c-f011-bec1-7c1e520c3bf5?ts=638876867213041395"
+                      alt="Events &amp; Experiences icon">
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_interestedaboutthebrand-1761678912716-100000002" title="Events &amp; Experiences">Events
+                      &amp;<br /> Experiences</label>
+                    <span class="checkbox-checked-icon checkbox-checked-icon-a"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input
+                        id="cam_interestedaboutthebrand-1761678912716-100000004"
+                        name="cam_interestedaboutthebrand"
+                        title="Travel"
+                        type="checkbox"
+                        value="100000004">
+                    <img class="checkbox-image"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/57d0bd4d-fc5c-f011-bec1-7c1e520c3bf5?ts=638876867221480381"
+                      alt="Travel icon">
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_interestedaboutthebrand-1761678912716-100000004" title="Travel">Travel</label>
+                    <span class="checkbox-checked-icon checkbox-checked-icon-a"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_interestedaboutthebrand-1761678912716-100000006" name="cam_interestedaboutthebrand"
+                      title="Food Pairings" type="checkbox" value="100000006">
+                    <img class="checkbox-image"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/3ad0bd4d-fc5c-f011-bec1-7c1e520c3bf5?ts=638876867213041395"
+                      alt="Food Pairings icon">
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_interestedaboutthebrand-1761678912716-100000006" title="Food Pairings">Food
+                      Pairings</label>
+                    <span class="checkbox-checked-icon checkbox-checked-icon-a"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_interestedaboutthebrand-1761678912716-100000003" name="cam_interestedaboutthebrand"
+                      title="Aperitivo Culture" type="checkbox" value="100000003">
+                    <img class="checkbox-image"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/38d0bd4d-fc5c-f011-bec1-7c1e520c3bf5?ts=638876867213041395"
+                      alt="Aperitivo Culture icon">
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_interestedaboutthebrand-1761678912716-100000003" title="Aperitivo Culture">Aperitivo
+                      Culture</label>
+                    <span class="checkbox-checked-icon checkbox-checked-icon-a"></span>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="buttons_custom2">
+                <div class="wizard-controls">
+                  <button class="btn_back" onclick="prevStep(event)">Back</button>
+                  <button class="btn_next" onclick="nextStep(event)" disabled>
+                    <span class="btn-text">Save and Continue</span>
+                    <img class="icon-arrow"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/f8e5aded-b25d-f011-bec1-7c1e52161bd0?ts=638877651562270241"
+                      alt="Icon">
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-section section3" id="section3">
+              <h2 class="title2">How often do you enjoy an Aperol Spritz?</h2>
+
+              <div
+                class="slider-container lookupFormFieldBlock"
+                data-editorblocktype="LookupFormField"
+
+                data-targetaudience="contact"
+                data-targetproperty="cam_aqhowoftendoyouenjoythebrand"
+                data-lookuptargets="[{&quot;LogicalName&quot;:&quot;cam_howoftendoyouenjoythebrand&quot;,&quot;PrimarySavedQueryId&quot;:&quot;15244574-93d9-ef11-8ee9-7c1e52019d48&quot;,&quot;PrimaryNameAttribute&quot;:&quot;cam_response&quot;}]"
+                data-prefill="prefill"
+                data-publicvisibility="true">
+
+                <input type="range" id="rngdemo" min="0" max="3" value="0" step="1" />
+
+                <div class="options" id="labels">
+                  <div class="option">Never</div>
+                  <div class="option">Yearly</div>
+                  <div class="option">Monthly</div>
+                  <div class="option">Weekly</div>
+                </div>
+
+                <input
+                    id="ec98577b-d8f2-45c4-8f41-aa7d9ffe8a6d"
+                    type="hidden"
+                    autocomplete="off"
+                    name="cam_aqhowoftendoyouenjoythebrand"
+                    placeholder="How often do you enjoy an Aperol Spritz?"
+                    title="How often do you enjoy an Aperol Spritz?"
+                    list="list-ec98577b-d8f2-45c4-8f41-aa7d9ffe8a6d">
+                <datalist id="list-ec98577b-d8f2-45c4-8f41-aa7d9ffe8a6d"></datalist>
+              </div>
+
+              <div class="buttons_custom1">
+                <div class="wizard-controls">
+                  <button class="btn_back" onclick="prevStep(event)">Back</button>
+                  <button class="btn_next" onclick="nextStep(event)">
+                    <span class="btn-text">Save and Continue</span>
+                    <img class="icon-arrow"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/f9e5aded-b25d-f011-bec1-7c1e52161bd0?ts=638877651564614976"
+                      alt="Icon">
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-section section4" id="section4">
+
+              <div class="multiOptionSetFormFieldBlock container_checkbox1"
+                data-editorblocktype="MultiOptionSetFormField" data-targetaudience="contact"
+                data-targetproperty="cam_wheredoyouprefertoenjoyourbrand" data-prefill="prefill">
+
+                <label
+                    title="Where do you enjoy an Aperol Spritz?"
+                    class="block-label"
+                    for="cam_wheredoyouprefertoenjoyourbrand-1761679019234">
+                    <p class="title2">Where do you enjoy an Aperol Spritz?</p>
+                    <p class="subtitle2 mb1">
+                        Select all that apply
+                    </p>
+                </label>
+
+                <fieldset class="content_flex" id="cam_wheredoyouprefertoenjoyourbrand-1761679019234"
+                  name="cam_wheredoyouprefertoenjoyourbrand" title="Where do you enjoy an Aperol Spritz?">
+
+                  <div class="checkbox-container">
+                    <input id="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000000"
+                      name="cam_wheredoyouprefertoenjoyourbrand" title="Home" type="checkbox" value="100000000">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/a381141e-7d5e-f011-bec1-6045bddb2518?ts=638878520064424996">
+                      <img class="checkbox-image-2"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/db49c924-7d5e-f011-bec1-6045bddb2518?ts=638878520162863851"
+                        alt="Home">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color2"
+                      for="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000000" title="Home">Home</label>
+                    <span class="checkbox-checked-icon2"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000001"
+                      name="cam_wheredoyouprefertoenjoyourbrand" title="Bars / Lounge" type="checkbox"
+                      value="100000001">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/a481141e-7d5e-f011-bec1-6045bddb2518?ts=638878520064424996">
+                      <img class="checkbox-image-2"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/d349c924-7d5e-f011-bec1-6045bddb2518?ts=638878520130362500"
+                        alt="Bars / Lounge">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color2"
+                      for="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000001" title="Bars">Bars /
+                      Lounge</label>
+                    <span class="checkbox-checked-icon2"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000002"
+                      name="cam_wheredoyouprefertoenjoyourbrand" title="Restaurants" type="checkbox" value="100000002">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/a581141e-7d5e-f011-bec1-6045bddb2518?ts=638878520058331808">
+                      <img class="checkbox-image-2"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/ce49c924-7d5e-f011-bec1-6045bddb2518?ts=638878520159738904"
+                        alt="Restaurants">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color2"
+                      for="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000002"
+                      title="Restaurants">Restaurants</label>
+                    <span class="checkbox-checked-icon2"></span>
+                  </div>
+
+
+                  <div class="checkbox-container">
+                    <input id="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000003"
+                      name="cam_wheredoyouprefertoenjoyourbrand" title="Festivals" type="checkbox" value="100000003">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/a281141e-7d5e-f011-bec1-6045bddb2518?ts=638878520063956280">
+                      <img class="checkbox-image-2"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/ae81141e-7d5e-f011-bec1-6045bddb2518?ts=638878520075987498"
+                        alt="Festivals / Live Events">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color2"
+                      for="cam_wheredoyouprefertoenjoyourbrand-1761679019234-100000003"
+                      title="Festivals / Live Events">Festivals / Live <br> Events</label>
+                    <span class="checkbox-checked-icon2"></span>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="buttons_custom1">
+                <div class="wizard-controls">
+                  <button class="btn_back" onclick="prevStep(event)">Back</button>
+                  <button class="btn_next" onclick="nextStep(event)" disabled>
+                    <span class="btn-text">Save and Continue</span>
+                    <img class="icon-arrow"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/f9e5aded-b25d-f011-bec1-7c1e52161bd0?ts=638877651564614976"
+                      alt="Icon">
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-section section5" id="section5">
+
+              <div class="multiOptionSetFormFieldBlock container_checkbox1"
+                data-editorblocktype="MultiOptionSetFormField" data-targetaudience="contact"
+                data-targetproperty="cam_forwhatoccasiondoyouchoosethebrand" data-prefill="prefill">
+
+                <label title="When do you love to enjoy an Aperol Spritz?" class="block-label"
+                  for="cam_forwhatoccasiondoyouchoosethebrand-1756248905099">
+                  <p class="title1">When do you love to enjoy an Aperol Spritz?</p>
+                  <p class="subtitle1">Select all that apply</p>
+                </label>
+
+                <fieldset class="content_flex" id="cam_forwhatoccasiondoyouchoosethebrand-1756248905099"
+                  name="cam_forwhatoccasiondoyouchoosethebrand" title="When do you love to enjoy an Aperol Spritz?">
+
+                  <div class="checkbox-container">
+                    <input id="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000000"
+                      name="cam_forwhatoccasiondoyouchoosethebrand" title="Birthday / Anniversary" type="checkbox"
+                      value="100000000">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/6d48c005-295f-f011-bec1-6045bddb2518?ts=638879258362830527">
+                      <img class="checkbox-image-3"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/bdb6c0ff-285f-f011-bec1-6045bddb2518?ts=638879258278124231"
+                        alt="Birthday / Anniversary">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000000"
+                      title="Birthday / Anniversary">Birthday / <br />Anniversary</label>
+                    <span class="checkbox-checked-icon-c checkbox-checked-icon"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000004"
+                      name="cam_forwhatoccasiondoyouchoosethebrand" title="Out with friends" type="checkbox"
+                      value="100000004">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/6b48c005-295f-f011-bec1-6045bddb2518?ts=638879258313761982">
+                      <img class="checkbox-image-3"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/beb6c0ff-285f-f011-bec1-6045bddb2518?ts=638879258255301943"
+                        alt="Out with friends">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000004" title="Out with friends">Out
+                      with friends</label>
+                    <span class="checkbox-checked-icon-c checkbox-checked-icon"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000005"
+                      name="cam_forwhatoccasiondoyouchoosethebrand" title="Vacations" type="checkbox" value="100000005">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/6e48c005-295f-f011-bec1-6045bddb2518?ts=638879258362830527">
+                      <img class="checkbox-image-3"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/c0b6c0ff-285f-f011-bec1-6045bddb2518?ts=638879258277811750"
+                        alt="Vacations">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000005"
+                      title="Vacations">Vacations</label>
+                    <span class="checkbox-checked-icon-c checkbox-checked-icon"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000002"
+                      name="cam_forwhatoccasiondoyouchoosethebrand" title="Brunch" type="checkbox" value="100000002">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/7548c005-295f-f011-bec1-6045bddb2518?ts=638879258362986800">
+                      <img class="checkbox-image-3"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/bfb6c0ff-285f-f011-bec1-6045bddb2518?ts=638879258278436753"
+                        alt="Brunch">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000002" title="Brunch">Brunch</label>
+                    <span class="checkbox-checked-icon-c checkbox-checked-icon"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000003"
+                      name="cam_forwhatoccasiondoyouchoosethebrand" title="Casually with Friends" type="checkbox"
+                      value="100000003">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/7248c005-295f-f011-bec1-6045bddb2518?ts=638879258368143015">
+                      <img width="272" class="checkbox-image-3a checkbox-image-3"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/cbb6c0ff-285f-f011-bec1-6045bddb2518?ts=638879258285155517"
+                        alt="Casually with Friends">
+                    </picture>
+                    <label class="checkbox-label checkbox-label-color1"
+                      for="cam_forwhatoccasiondoyouchoosethebrand-1756248905099-100000003"
+                      title="Casually with Friends">Casually with Friends</label>
+                    <span class="checkbox-checked-icon-c checkbox-checked-icon"></span>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="buttons_custom2">
+                <div class="wizard-controls">
+                  <button class="btn_back" onclick="prevStep(event)">Back</button>
+                  <button class="btn_next" onclick="nextStep(event)" disabled>
+                    <span class="btn-text">Save and Continue</span>
+                    <img class="icon-arrow"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/f8e5aded-b25d-f011-bec1-7c1e52161bd0?ts=638877651562270241"
+                      alt="Icon">
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-section section6" id="section6">
+
+              <div class="multiOptionSetFormFieldBlock container_checkbox1"
+                data-editorblocktype="MultiOptionSetFormField" data-targetaudience="contact"
+                data-targetproperty="cam_wheredoyoupurchasethebrand" data-prefill="prefill">
+
+                <label title="Where do you purchase Aperol?" class="block-label"
+                  for="cam_wheredoyoupurchasethebrand-1761679029612">
+                  <p class="title2">Where do you purchase Aperol?</p>
+                  <p class="subtitle2 mb1">Select all that apply</p>
+                </label>
+
+                <fieldset
+                    class="content_flex"
+                    id="cam_wheredoyoupurchasethebrand-1761679029612"
+                    name="cam_wheredoyoupurchasethebrand"
+                    title="Where do you purchase Aperol?">
+
+                  <div class="checkbox-container">
+                    <input id="cam_wheredoyoupurchasethebrand-1761679029612-100000000"
+                      name="cam_wheredoyoupurchasethebrand" title="Online" type="checkbox" value="100000000">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/a27e2a3c-a461-f011-bec2-6045bdd2e3f6?ts=638881986572006358">
+                      <img class="checkbox-image-2"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/537e2a3c-a461-f011-bec2-6045bdd2e3f6?ts=638881986550285104"
+                        alt="Online">
+                    </picture>
+                    <span class="checkbox-checked-icon2 display-none"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input id="cam_wheredoyoupurchasethebrand-1761679029612-100000001"
+                      name="cam_wheredoyoupurchasethebrand" title="Local Retail" type="checkbox" value="100000001">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/507e2a3c-a461-f011-bec2-6045bdd2e3f6?ts=638881986550597681">
+                      <img class="checkbox-image-2"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/647e2a3c-a461-f011-bec2-6045bdd2e3f6?ts=638881986558411220"
+                        alt="Local Retail">
+                    </picture>
+                    <span class="checkbox-checked-icon2 display-none"></span>
+                  </div>
+
+                  <div class="checkbox-container">
+                    <input
+                        id="cam_wheredoyoupurchasethebrand-1761679029612-100000002"
+                        name="cam_wheredoyoupurchasethebrand"
+                        title="Restaurant or Bar" type="checkbox"
+                        value="100000002">
+                    <picture>
+                      <source media="(max-width: 767px)"
+                        srcset="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/527e2a3c-a461-f011-bec2-6045bdd2e3f6?ts=638881986552160258">
+                      <img class="checkbox-image-3a checkbox-image-2"
+                        src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/517e2a3c-a461-f011-bec2-6045bdd2e3f6?ts=638881986550910145"
+                        alt="Restaurant or bar">
+                    </picture>
+                    <span class="checkbox-checked-icon2 display-none"></span>
+                  </div>
+                </fieldset>
+              </div>
+
+
+
+              <div class="buttons_custom1">
+                <div class="wizard-controls">
+                  <button class="btn_back" onclick="prevStep(event)">Back</button>
+                  <button type="submit" data-editorblocktype="SubmitButton" class="btn_next" disabled>
+                    <span class="btn-text">Save Preferences</span>
+                    <img class="icon-arrow"
+                      src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/f9e5aded-b25d-f011-bec1-7c1e52161bd0?ts=638877651564614976"
+                      alt="Icon">
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </form>
+
+      <footer class="aperol_footer">
+        <div class="footer-content">
+          <a href="https://www.aperol.com/en-us/" target="_blank">
+             <img
+              src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/4ceea621-355c-f011-bec1-7c1e525a3478?ts=638876011812672652"
+              alt="Logo footer" width="128">
+          </a>
+          <div class="social-icons">
+            <a href="https://x.com/AperolUSA" class="social-icon" aria-label="X" target="_blank">
+              <img
+                src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/a6b102d4-0a5c-f011-bec1-7c1e5267767c?ts=638875830093299106"
+                alt="X logo in orange on a white circular background set against an orange backdrop">
+            </a>
+            <a href="https://www.instagram.com/aperolspritzofficial/" class="social-icon" aria-label="Instagram"
+              target="_blank">
+              <img
+                src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/60b102d4-0a5c-f011-bec1-7c1e5267767c?ts=638875830070329620"
+                alt="Instagram logo in orange on a white circular background set against an orange backdrop.">
+            </a>
+            <a target="_blank" href="https://www.facebook.com/AperolSpritz" class="social-icon" aria-label="Facebook">
+              <img
+                src="https://assets-usa.mkt.dynamics.com/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/digitalassets/images/3eb102d4-0a5c-f011-bec1-7c1e5267767c?ts=638875830064392032"
+                alt="Facebook logo in orange on a white circular background, set against an orange backdrop.">
+            </a>
+          </div>
+
+          <p class="footer-legal">
+            Aperol® Liqueur. 11% alc./vol. (22 Proof). ©2025 Campari America. New York, NY. Please drink responsibly.
+            Sv8.1
+          </p>
+        </div>
+      </footer>
+    </div>
+  </main>
+    <script>
+
+        const wizard = document.getElementById('wizard');
+        const sections = document.querySelectorAll('.wizard-section');
+        const totalSteps = sections.length;
+        let currentStep = 0;
+
+        const phoneInput = document.getElementById('mobilephone-1761678862554');
+        const phoneFieldBlock = phoneInput.closest('.textFormFieldBlock');
+
+        const zipInput = document.getElementById('address1_postalcode-1761678887826');
+        const zipFieldBlock = zipInput.closest('.textFormFieldBlock');
+
+        const birthdateInput = document.getElementById('birthdate-1761678879022');
+        const birthdateFieldBlock = birthdateInput.closest('.dateTimeFormFieldBlock');
+
+        const emailInput = document.getElementById('emailaddress1-1761678872138');
+        const emailFieldBlock = emailInput.closest('.textFormFieldBlock');
+
+        for (let i = 0; i < totalSteps; i++) {
+            const step = document.createElement('div');
+            step.classList.add('wizard-step');
+            if (i === currentStep) step.classList.add('active');
+            wizard.appendChild(step);
+        }
+
+        function validateCheckboxSection(sectionId) {
+            const checkboxes = document.querySelectorAll(`#${sectionId} input[type="checkbox"]`);
+            let atLeastOneChecked = false;
+
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    atLeastOneChecked = true;
+                }
+            });
+
+            return atLeastOneChecked;
+        }
+
+        const section2Checkboxes = document.querySelectorAll('#section2 input[type="checkbox"]');
+        section2Checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const btnNext = document.querySelector('#section2 .btn_next');
+                btnNext.disabled = !validateCheckboxSection('section2');
+            });
+        });
+
+        const section4Checkboxes = document.querySelectorAll('#section4 input[type="checkbox"]');
+        section4Checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const btnNext = document.querySelector('#section4 .btn_next');
+                btnNext.disabled = !validateCheckboxSection('section4');
+            });
+        });
+
+        const section5Checkboxes = document.querySelectorAll('#section5 input[type="checkbox"]');
+        section5Checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const btnNext = document.querySelector('#section5 .btn_next');
+                btnNext.disabled = !validateCheckboxSection('section5');
+            });
+        });
+
+        const section6Checkboxes = document.querySelectorAll('#section6 input[type="checkbox"]');
+        section6Checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const btnNext = document.querySelector('#section6 .btn_next');
+                btnNext.disabled = !validateCheckboxSection('section6');
+            });
+        });
+
+        document.querySelector('#section2 .btn_next').disabled = true;
+        document.querySelector('#section4 .btn_next').disabled = true;
+        document.querySelector('#section5 .btn_next').disabled = true;
+        document.querySelector('#section6 .btn_next').disabled = true;
+
+        var isCheckboxChecked = function(fieldName) {
+            let fld = document.getElementsByName(fieldName);
+            let total = fld.length;
+            for (let i = 0; i < total; i++) {
+                if (fld[i].checked) {
+                    return true;
+                }
+            }
+
+            return false;
+        };
+
+        var isHowOftenComplete = function () {
+            let fldRange = document.getElementById("rngdemo");
+            let fld = document.getElementsByName('cam_aqhowoftendoyouenjoythebrand')[0];
+            if (!fld.value) {
+                return false;
+            }
+
+            let rangeIds = {
+                "Never": 0,
+                "Yearly": 1,
+                "Monthly": 2,
+                "Weekly": 3
+            };
+
+            let selectedValue = rangeIds[fld.value];
+            if (selectedValue === undefined) {
+                return false;
+            }
+
+            fldRange.value = selectedValue;
+            return true;
+        };
+
+        var isSectionComplete = function(sectionId) {
+            // 2 - cam_interestedaboutthebrand
+            // 3 - cam_aqhowoftendoyouenjoythebrand  / hidden
+            // 4 - cam_wheredoyouprefertoenjoyourbrand
+            // 5 - cam_forwhatoccasiondoyouchoosethebrand
+            // 6 - cam_wheredoyoupurchasethebrand
+
+            let sectionComplete = false;
+            if (sectionId == 2) {
+                sectionComplete = isCheckboxChecked('cam_interestedaboutthebrand');
+                document.querySelector('#section2 .btn_next').disabled = !sectionComplete;
+            }
+
+            if (sectionId == 3) {
+                sectionComplete = isHowOftenComplete();
+                document.querySelector('#section2 .btn_next').disabled = !sectionComplete;
+            }
+
+            if (sectionId == 4) {
+                sectionComplete = isCheckboxChecked('cam_wheredoyouprefertoenjoyourbrand');
+                document.querySelector('#section4 .btn_next').disabled = !sectionComplete;
+            }
+
+            if (sectionId == 5) {
+                sectionComplete = isCheckboxChecked('cam_forwhatoccasiondoyouchoosethebrand');
+                document.querySelector('#section5 .btn_next').disabled = !sectionComplete;
+            }
+
+            if (sectionId == 6) {
+                sectionComplete = isCheckboxChecked('cam_wheredoyoupurchasethebrand');
+                document.querySelector('#section6 .btn_next').disabled = !sectionComplete;
+            }
+
+            return sectionComplete;
+        };
+
+        function validatePhoneField() {
+            const phoneValue = phoneInput.value.trim();
+
+            if (!phoneValue) {
+                phoneFieldBlock.classList.remove('error');
+                return true;
+            }
+
+            if (!phoneValue.startsWith('+')) {
+                phoneFieldBlock.classList.add('error');
+                phoneFieldBlock.querySelector('.error-message').textContent = 'Oops! Phone number must start with +';
+                return false;
+            }
+            const afterPlus = phoneValue.substring(1);
+
+            if (/[^0-9\s\(\)\-]/.test(afterPlus)) {
+                phoneFieldBlock.classList.add('error');
+                phoneFieldBlock.querySelector('.error-message').textContent = 'Oops! Invalid phone number, please fix it';
+                return false;
+            }
+
+            const digits = phoneValue.substring(1).replace(/\D/g, '');
+
+            if (digits.length < 10 || digits.length > 13) {
+                phoneFieldBlock.classList.add('error');
+                phoneFieldBlock.querySelector('.error-message').textContent = 'Oops! Enter + followed by 10-13 digits';
+                return false;
+            }
+
+            phoneFieldBlock.classList.remove('error');
+            return true;
+        }
+
+        function validateEmailField() {
+            const isValid = emailInput.checkValidity();
+
+            if (emailInput.value.trim() && !isValid) {
+                emailFieldBlock.classList.add('error');
+                emailFieldBlock.querySelector('.error-message').textContent = 'Oops! Invalid email address, please fix it.';
+                return false;
+            } else {
+                emailFieldBlock.classList.remove('error');
+                return true;
+            }
+        }
+
+        function validateZipCodeField() {
+            const isValid = /^\d+$/.test(zipInput.value.trim());
+
+            if (zipInput.value.trim() && !isValid) {
+                zipFieldBlock.classList.add('error');
+                zipFieldBlock.querySelector('.error-message').textContent = 'Oops! Invalid ZIP code, please check.';
+                return false;
+            } else {
+                zipFieldBlock.classList.remove('error');
+                return true;
+            }
+        }
+
+        function validateBirthdateField() {
+            if (!birthdateInput.value.trim()) return true;
+
+            const birthDate = new Date(birthdateInput.value);
+            const today = new Date();
+
+            // Calcular edad
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 18 || age > 100) {
+                birthdateFieldBlock.classList.add('error');
+                birthdateFieldBlock.querySelector('.error-message').textContent = 'Oops! Invalid date, please fix it.';
+                return false;
+            } else {
+                birthdateFieldBlock.classList.remove('error');
+                return true;
+            }
+        }
+
+        phoneInput.addEventListener('input', validatePhoneField);
+        emailInput.addEventListener('input', validateEmailField);
+        zipInput.addEventListener('input', validateZipCodeField);
+        birthdateInput.addEventListener('input', validateBirthdateField);
+
+        function updateWizard() {
+            const steps = document.querySelectorAll('.wizard-step');
+
+            steps.forEach((step, index) => {
+                step.classList.toggle('active', index === currentStep);
+                step.classList.toggle('completed', index < currentStep);
+            });
+
+            sections.forEach((section, index) => {
+                section.classList.toggle('active', index === currentStep);
+            });
+
+            isSectionComplete(currentStep + 1);
+            sections[currentStep].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function validateCurrentStep() {
+            switch(currentStep) {
+                case 0:
+                    let isValid = true;
+                    const requiredInputs = sections[currentStep].querySelectorAll('input[required]');
+
+                    requiredInputs.forEach(input => {
+                        const formFieldBlock = input.closest('.textFormFieldBlock, .dateTimeFormFieldBlock');
+
+                        if (!input.value.trim()) {
+                            formFieldBlock.classList.add('error');
+                            isValid = false;
+                        } else {
+                            formFieldBlock.classList.remove('error');
+                        }
+                    });
+
+                    if (phoneInput.value.trim()) {
+                        isValid = isValid && validatePhoneField();
+                    }
+
+                    if (emailInput.value.trim()) {
+                        isValid = isValid && validateEmailField();
+                    }
+
+                    if (zipInput.value.trim()) {
+                        isValid = isValid && validateZipCodeField();
+                    }
+
+                    if (birthdateInput.value.trim()) {
+                        isValid = isValid && validateBirthdateField();
+                    }
+
+                    if (!isValid) {
+                        const firstError = sections[currentStep].querySelector('.error');
+                        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    return isValid;
+
+                case 1:
+                    return validateCheckboxSection('section2');
+
+                case 2:
+                    return true;
+
+                case 3:
+                    return validateCheckboxSection('section4');
+
+                case 4:
+                    return validateCheckboxSection('section5');
+
+                case 5:
+                    return validateCheckboxSection('section6');
+
+                default:
+                    return true;
+            }
+        }
+
+        window.nextStep = function(e) {
+            if (e) e.preventDefault();
+
+            if (!validateCurrentStep()) return false;
+
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                updateWizard();
+
+                // const btnNext = document.querySelector('#section' + (currentStep+1) + ' .btn_next');
+                // btnNext.disabled = false;
+            } else {
+                document.querySelector('form').submit();
+            }
+
+            return false;
+        };
+
+        window.prevStep = function(e) {
+            if (e) e.preventDefault();
+
+            if (currentStep > 0) {
+                currentStep--;
+                updateWizard();
+            }
+            return false;
+        };
+
+        const requiredInputs = document.querySelectorAll('#section1 input[required]');
+        requiredInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                const formFieldBlock = this.closest('.textFormFieldBlock, .dateTimeFormFieldBlock');
+                if (this.value.trim()) {
+                    formFieldBlock.classList.remove('error');
+                } else {
+                    formFieldBlock.classList.add('error');
+                }
+            });
+        });
+
+        const rangeInput = document.getElementById('rngdemo');
+        const hiddenInput = document.getElementById('ec98577b-d8f2-45c4-8f41-aa7d9ffe8a6d');
+        const optionLabels = document.querySelectorAll('.option');
+        var pcAperolValueMap = {
+            "0": "", // Never
+            "1": "", // Yearly
+            "2": "", // Monthly
+            "3": "", // Weekly
+        };
+        var pcAperolValueMapStatic = {
+            "0": "Never",
+            "1": "Yearly",  // <1/MO
+            "2": "Monthly",  // 2+/WK
+            "3": "Weekly",  // 1/WK
+        };
+
+        function updateRangeSelection() {
+            const value = rangeInput.value;
+            hiddenInput.value = pcAperolValueMapStatic[value];
+            hiddenInput.setAttribute('data-value', pcAperolValueMap[value]);
+
+            optionLabels.forEach((label, index) => {
+                label.classList.toggle('active', index == value);
+            });
+        }
+
+        var getOftenBrandValues = function () {
+            // PROD
+            const fldApiUrl = 'https://public-usa.mkt.dynamics.com/api/v1.0/orgs/50eb7618-5ab6-4039-b52c-e78a3c9a40b4/landingpageforms/forms/162b0ff3-32b4-f011-bbd3-7c1e525c492d/lookup/ec98577b-d8f2-45c4-8f41-aa7d9ffe8a6d';
+            const payload = {"searchText": "", "page":1, "pagingInfos":null};
+            fetch(fldApiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Sec-Fetch-Dest': 'empty',
+                    'Sec-Fetch-Mode': 'cors',
+                    'Sec-Fetch-Site': 'cross-site',
+                    'Origin': 'https://assets-usa.mkt.dynamics.com',
+                    'Cache-Control': 'no-cache'
+                },
+                body: JSON.stringify(payload)
+                })
+            .then(data => {
+                if (!data.ok) {
+                    throw new Error(`HTTP error, status: ${data.status}`);
+                }
+                return data.json();
+            })
+            .then(data => {
+                console.log('Query successful! Data:', data);
+
+                if (data && data.items && data.items.length > 0 && data.items[0].items) {
+                    const brandValues = data.items[0].items;
+                    const fildName = data.items[0].entityName;
+                    brandValues.forEach(item => {
+                        if (item.value == "Never") {
+                            pcAperolValueMap["0"] = fildName + "," + item.entityId;
+                        } else if (item.value == "Yearly") {
+                            pcAperolValueMap["1"] = fildName + "," + item.entityId;
+                        } else if (item.value == "Monthly") {
+                            pcAperolValueMap["2"] = fildName + "," + item.entityId;
+                        } else if (item.value == "Weekly") {
+                            pcAperolValueMap["3"] = fildName + "," + item.entityId;
+                        } else if (item.value == "Infrequently") {
+                            pcAperolValueMap["1"] = fildName + "," + item.entityId;
+                        }
+
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error during fetch operation:', error);
+            });
+        }
+
+        rangeInput.addEventListener('input', updateRangeSelection);
+        //updateRangeSelection();
+        updateWizard();
+        getOftenBrandValues();
+        console.log("Aperol Preference Center Pv32 - Init");
+    </script>
+  </body>
+</html>
